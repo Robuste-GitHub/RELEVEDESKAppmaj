@@ -30,62 +30,62 @@
     <div class="infoVersions">
         <div>
             <label>Info version Windows :</label><br>
-            <div id="info" class="infoContent">rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy </div>
-        </div>
+            <div id="infoWinVer" class="infoContent"> rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo
+                ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rth
 
-        <div>
-            <label>Info version Android :</label><br>
-            <div class="infoContent">rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy </div>
-        </div>
-
-
-    </div>
+                <div>
+                    <label>Info version Android :</label><br>
+                    <div id="infoMobVer" class="infoContent">rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy </div>
+                </div>
 
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.min.js"
-        integrity="sha512-2+f4MxT8KwN4tUzw6/hv9kxKiix603S9kmBcix+0y0dBhd6zdaPOV1Thf1DM886pFZG+cAtmshBi8UBpo6m3JA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            </div>
 
-    <script>
 
-        function telechargerFichier(url, nomfichier) {
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.min.js"
+                integrity="sha512-2+f4MxT8KwN4tUzw6/hv9kxKiix603S9kmBcix+0y0dBhd6zdaPOV1Thf1DM886pFZG+cAtmshBi8UBpo6m3JA=="
+                crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = nomfichier
+            <script>
 
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
+                function telechargerFichier(url, nomfichier) {
 
-        async function lireJSONVersions() {
-            try {
-                const response = await fetch('version.json');
-                if (!response.ok) {
-                    throw new Error('Erreur lors de la récupération du fichier JSON : ' + response.status);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = nomfichier
+
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
                 }
 
-                const data = await response.json();
-                console.log('Contenu du fichier JSON :', data['versionbureau']);
-                document.getElementById('versionbureau').textContent = "Version : " + data['versionbureau'];
-                document.getElementById('versionmobile').textContent = "Version : " + data['versionmobile'];
-            } catch (error) {
-                console.error('Erreur lors de la lecture du fichier JSON :', error);
-            }
-        }
+                async function lireJSONVersions() {
+                    try {
+                        const response = await fetch('version.json');
+                        if (!response.ok) {
+                            throw new Error('Erreur lors de la récupération du fichier JSON : ' + response.status);
+                        }
 
-        lireJSONVersions();
+                        const data = await response.json();
+                        console.log('Contenu du fichier JSON :', data['versionbureau']);
+                        document.getElementById('versionbureau').textContent = "Version : " + data['versionbureau'];
+                        document.getElementById('versionmobile').textContent = "Version : " + data['versionmobile'];
+                    } catch (error) {
+                        console.error('Erreur lors de la lecture du fichier JSON :', error);
+                    }
+                }
+
+                lireJSONVersions();
 
 
-        document.getElementById('windowsapp').addEventListener('click', function () {
-            telechargerFichier('DESKAPP/RELEVEDESKAWU.exe', 'RELEVEDESKAWU.exe');
-        });
+                document.getElementById('windowsapp').addEventListener('click', function () {
+                    telechargerFichier('DESKAPP/RELEVEDESKAWU.exe', 'RELEVEDESKAWU.exe');
+                });
 
-        document.getElementById('androidapp').addEventListener('click', function () {
-            telechargerFichier('MOBAPP/RWMMobAWU.apk', 'RWMMobAWU.apk');
-        });
-    </script>
+                document.getElementById('androidapp').addEventListener('click', function () {
+                    telechargerFichier('MOBAPP/RWMMobAWU.apk', 'RWMMobAWU.apk');
+                });
+            </script>
 </body>
 
 </html>
