@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWU WMR APP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div> <img src="img/logoPrinc.png" alt=""></div>
+    <div> <!-- Method 1: Direct download of an existing file on your server -->
+        <button id="windowsapp" class="btn">
+            <i class="fa-brands fa-windows fa-beat fa-2xl"></i>
+            Télécharger <span id="versionbureau"></span>
+        </button>
+
+        <!-- Method 2: Dynamic download generated via JavaScript -->
+        <button id="androidapp" class="btn">
+            <i class="fa-brands fa-android fa-beat fa-2xl"></i>
+            Télécharger
+            <span id="versionmobile"></span>
+        </button>
+    </div>
+    <div class="infoVersions">
+        <div>
+            <label>Info version Windows :</label><br>
+            <div class="infoContent">rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy </div>
+        </div>
+
+        <div>
+            <label>Info version Android :</label><br>
+            <div class="infoContent">rthhtfyigyuuoo ryurtyutryurdu rtuydytutyuy </div>
+        </div>
+
+
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.min.js"
+        integrity="sha512-2+f4MxT8KwN4tUzw6/hv9kxKiix603S9kmBcix+0y0dBhd6zdaPOV1Thf1DM886pFZG+cAtmshBi8UBpo6m3JA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+
+        function telechargerFichier(url, nomfichier) {
+
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = nomfichier
+
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        async function lireJSONVersions() {
+            try {
+                const response = await fetch('version.json');
+                if (!response.ok) {
+                    throw new Error('Erreur lors de la récupération du fichier JSON : ' + response.status);
+                }
+
+                const data = await response.json();
+                console.log('Contenu du fichier JSON :', data['versionbureau']);
+                document.getElementById('versionbureau').textContent = "Version : " + data['versionbureau'];
+                document.getElementById('versionmobile').textContent = "Version : " + data['versionmobile'];
+            } catch (error) {
+                console.error('Erreur lors de la lecture du fichier JSON :', error);
+            }
+        }
+
+        lireJSONVersions();
+
+
+        document.getElementById('windowsapp').addEventListener('click', function () {
+            telechargerFichier('DESKAPP/RELEVEDESKAWU.exe', 'RELEVEDESKAWU.exe');
+        });
+
+        document.getElementById('androidapp').addEventListener('click', function () {
+            telechargerFichier('MOBAPP/RWMMobAWU.apk', 'RWMMobAWU.apk');
+        });
+    </script>
+</body>
+
+</html>

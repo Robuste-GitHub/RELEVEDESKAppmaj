@@ -1,0 +1,49 @@
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 1rem;
+      background-color: #f4f4f9;
+  }
+
+  .btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      color: #fff;
+      background-color: #007bff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+  }
+
+  .btn:hover {
+      background-color: #0056b3;
+  }
+
+
+  .infoVersions{
+    display: flex;
+    flex-direction: row;
+       align-items: center;
+      justify-content: center;
+      gap: 1rem;
+  }
+
+  .infoVersions .infoContent{
+    border: 1px solid #ccc;
+    margin: 10px;
+   overflow: auto;
+    height: 250px;
+    width: 550px;
+  }
+
