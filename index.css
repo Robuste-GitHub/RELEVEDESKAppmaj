@@ -34,16 +34,24 @@
   .infoVersions{
     display: flex;
     flex-direction: row;
-       align-items: center;
-      justify-content: center;
-      gap: 1rem;
+    align-items: center;
+    justify-content: center;
+      
+  }
+
+  .infoVersions label{
+    font-weight: bold;
+    margin-left: 10px;
   }
 
   .infoVersions .infoContent{
-    border: 1px solid #ccc;
+    border: 1px solid #20202059;
+    box-shadow: 10px 10px 25px #535353d3;
     margin: 10px;
    overflow: auto;
     height: 250px;
-    width: 550px;
+    width: 450px;
+    padding: 10px;
+    border-radius: 6px;
   }
 
